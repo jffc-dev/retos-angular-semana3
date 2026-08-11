@@ -11,4 +11,12 @@ import { FormsModule } from '@angular/forms';
 })
 export class Reto08 {
   toggle = model(false)
+
+  ngOnInit(){
+    console.log('se lanza el on init')
+  }
+
+  ngOnDestroy(){
+    console.log('se lanza el on destroy')
+  }
 }
