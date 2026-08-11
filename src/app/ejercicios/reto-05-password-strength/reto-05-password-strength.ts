@@ -1,5 +1,5 @@
 import { NgStyle, NgClass } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, ViewEncapsulation } from '@angular/core';
 
 type NivelFuerza = 'vacio' | 'debil' | 'media' | 'fuerte';
 

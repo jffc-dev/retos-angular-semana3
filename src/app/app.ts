@@ -6,6 +6,7 @@ import { Reto04Semaforo } from './ejercicios/reto-04-semaforo/reto-04-semaforo';
 import { Reto05PasswordStrength } from './ejercicios/reto-05-password-strength/reto-05-password-strength';
 import { Reto06Autofocus } from './ejercicios/reto-06-autofocus/reto-06-autofocus';
 import { Reto07MediaPlayer } from './ejercicios/reto-07-media-player/reto-07-media-player';
+import { Reto08 } from './ejercicios/reto-08/reto-08';
 
 @Component({
   selector: 'app-root',
@@ -17,6 +18,7 @@ import { Reto07MediaPlayer } from './ejercicios/reto-07-media-player/reto-07-med
     Reto05PasswordStrength,
     Reto06Autofocus,
     Reto07MediaPlayer,
+    Reto08
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

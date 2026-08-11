@@ -13,6 +13,7 @@ interface ILuzSemaforo {
   standalone: true,
   imports: [],
   templateUrl: './reto-04-semaforo.html',
+  styleUrl: './reto-04-semaforo.css'
 })
 export class Reto04Semaforo {
   // TODO: importa NgStyle y NgClass de '@angular/common' y agrégalos a

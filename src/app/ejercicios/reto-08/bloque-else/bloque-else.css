@@ -1,0 +1,10 @@
+.tarjeta {
+  color: blue;
+  background-color: orange;
+  padding: 2rem;
+}
+
+.container{
+  background-color: aqua;
+  padding: 10rem;
+}
