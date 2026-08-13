@@ -1,3 +1,5 @@
+
+import { NgClass, NgStyle } from '@angular/common';
 import { Component, signal } from '@angular/core';
 
 type EstadoSemaforo = 'rojo' | 'amarillo' | 'verde';
@@ -11,7 +13,7 @@ interface ILuzSemaforo {
 @Component({
   selector: 'app-reto-04-semaforo',
   standalone: true,
-  imports: [],
+  imports: [NgStyle, NgClass],
   templateUrl: './reto-04-semaforo.html',
   styleUrl: './reto-04-semaforo.css'
 })
