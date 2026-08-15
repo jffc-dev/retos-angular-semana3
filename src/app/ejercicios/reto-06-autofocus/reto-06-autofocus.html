@@ -11,7 +11,11 @@
     placeholder="Escribe tu nombre (mín. 3 letras)..."
     [value]="nombre()"
     (input)="actualizarNombre($event)"
-    class="mt-4 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+    class="mt-4 w-full rounded-md border px-3 py-2 text-sm focus:outline-none"
+    [ngClass]="{
+      'border-red-500 focus:border-red-500': mostrarError(),
+      'border-slate-500 focus:border-slate-500': !mostrarError()
+    }"
   />
 
   @if (mostrarError()) {
