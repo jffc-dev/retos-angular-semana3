@@ -1,2 +1,46 @@
-<app-reto-04-semaforo />
-<app-reto-06-autofocus />
+<main class="site-shell">
+  <header class="page-header">
+    <div class="topline">
+      <p>Angular · Semana 03</p>
+      <p>Signals &amp; DOM</p>
+    </div>
+
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow">Laboratorio de interacción</p>
+        <h1>Interacciones<br /><span>en ruta.</span></h1>
+      </div>
+      <p class="hero-summary">
+        Dos ejercicios, una sola pista de prueba. Cambia la señal y comprueba cómo el foco
+        responde sin salir del recorrido.
+      </p>
+    </div>
+
+    <ol class="route-index" aria-label="Retos incluidos">
+      <li>
+        <span>Parada 04</span>
+        Semáforo interactivo
+      </li>
+      <li>
+        <span>Parada 06</span>
+        Autofocus y validación
+      </li>
+    </ol>
+  </header>
+
+  <section class="challenge-route" aria-label="Recorrido de ejercicios">
+    <div class="route-stop">
+      <span class="route-marker" aria-hidden="true">04</span>
+      <app-reto-04-semaforo />
+    </div>
+    <div class="route-stop">
+      <span class="route-marker" aria-hidden="true">06</span>
+      <app-reto-06-autofocus />
+    </div>
+  </section>
+
+  <footer>
+    <p>Retos 04 + 06</p>
+    <p>Angular 22</p>
+  </footer>
+</main>
