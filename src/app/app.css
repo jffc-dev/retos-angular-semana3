@@ -14,7 +14,9 @@
   height: 18rem;
   border: 1px solid rgb(28 76 155 / 30%);
   border-radius: 50%;
-  box-shadow: 0 0 0 2.5rem rgb(255 255 255 / 28%), 0 0 0 calc(2.5rem + 1px) rgb(28 76 155 / 16%);
+  box-shadow:
+    0 0 0 2.5rem rgb(255 255 255 / 28%),
+    0 0 0 calc(2.5rem + 1px) rgb(28 76 155 / 16%);
   content: '';
 }
 

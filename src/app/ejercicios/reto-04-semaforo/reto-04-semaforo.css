@@ -35,7 +35,9 @@
   border: 0.35rem solid #26364c;
   border-radius: 2rem;
   background: #172235;
-  box-shadow: inset 0 0 0 2px #40516a, 0 1rem 2rem rgb(27 45 69 / 18%);
+  box-shadow:
+    inset 0 0 0 2px #40516a,
+    0 1rem 2rem rgb(27 45 69 / 18%);
 }
 
 .signal-casing::before {
@@ -55,11 +57,16 @@
   border-radius: 50%;
   box-shadow: inset 0 -0.45rem 0.8rem rgb(0 0 0 / 28%);
   transform: scale(0.9);
-  transition: opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .signal-light--active {
-  box-shadow: inset 0 -0.35rem 0.6rem rgb(0 0 0 / 18%), 0 0 0 0.28rem #fff,
+  box-shadow:
+    inset 0 -0.35rem 0.6rem rgb(0 0 0 / 18%),
+    0 0 0 0.28rem #fff,
     0 0 0 0.5rem rgb(28 76 155 / 22%);
   transform: scale(1);
 }
@@ -123,7 +130,9 @@
   font: 700 0.8rem var(--font-utility);
   letter-spacing: 0.04em;
   cursor: pointer;
-  transition: background 160ms ease, transform 160ms ease;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
 }
 
 .cycle-button:hover {

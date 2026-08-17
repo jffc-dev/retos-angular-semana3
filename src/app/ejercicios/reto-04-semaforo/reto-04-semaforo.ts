@@ -14,7 +14,7 @@ interface ILuzSemaforo {
   standalone: true,
   imports: [NgClass, NgStyle],
   templateUrl: './reto-04-semaforo.html',
-  styleUrl: './reto-04-semaforo.css'
+  styleUrl: './reto-04-semaforo.css',
 })
 export class Reto04Semaforo {
   luces: ILuzSemaforo[] = [
@@ -24,9 +24,7 @@ export class Reto04Semaforo {
   ];
 
   estadoActual = signal<EstadoSemaforo>('rojo');
-  luzActiva = computed(() =>
-    this.luces.find((luz) => luz.estado === this.estadoActual()),
-  );
+  luzActiva = computed(() => this.luces.find((luz) => luz.estado === this.estadoActual()));
 
   siguienteEstado(): void {
     this.estadoActual.update((actual) => {

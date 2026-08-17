@@ -20,7 +20,7 @@
             [attr.aria-label]="luz.etiqueta"
             [ngStyle]="{
               'background-color': luz.color,
-              opacity: estadoActual() === luz.estado ? 1 : 0.2
+              opacity: estadoActual() === luz.estado ? 1 : 0.2,
             }"
             [ngClass]="{ 'signal-light--active': estadoActual() === luz.estado }"
           ></span>

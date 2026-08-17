@@ -31,7 +31,7 @@
           class="field-input"
           [ngClass]="{
             'field-input--error': mostrarError(),
-            'field-input--valid': esValido()
+            'field-input--valid': esValido(),
           }"
           [attr.aria-invalid]="mostrarError()"
           [attr.aria-describedby]="mostrarError() ? 'name-error' : 'name-hint'"
