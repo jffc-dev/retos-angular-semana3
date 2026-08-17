@@ -16,11 +16,11 @@ describe('Reto04Semaforo', () => {
   });
 
   it('resalta la luz roja al iniciar', () => {
-    const luces = fixture.nativeElement.querySelectorAll('[aria-label]');
+    const luces = fixture.nativeElement.querySelectorAll('.signal-light');
 
     expect(component.estadoActual()).toBe('rojo');
-    expect(luces[0].classList).toContain('scale-110');
-    expect(luces[1].style.opacity).toBe('0.22');
+    expect(luces[0].classList).toContain('signal-light--active');
+    expect(luces[1].style.opacity).toBe('0.2');
   });
 
   it('recorre los tres estados y vuelve al primero', () => {

@@ -1,33 +1,45 @@
-<section class="mx-auto max-w-xs rounded-xl border border-gray-200 p-6 shadow-sm text-center">
-  <h2 class="text-xl font-semibold text-gray-900">Reto 4 · Semáforo interactivo</h2>
-  <p class="mt-1 text-sm text-gray-600">
-    Pendiente: usa <code>ngStyle</code> para el color/opacidad de cada luz y
-    <code>ngClass</code> para resaltar la luz activa.
-  </p>
+<section class="challenge-card traffic-card" aria-labelledby="traffic-title">
+  <header class="challenge-heading">
+    <div class="challenge-id" aria-hidden="true">
+      <span>04</span>
+      <small>ngStyle + ngClass</small>
+    </div>
+    <div>
+      <p class="challenge-kicker">Control de cruce</p>
+      <h2 id="traffic-title">Semáforo interactivo</h2>
+      <p>Cada señal cambia de intensidad y recibe el foco visual al activarse.</p>
+    </div>
+  </header>
 
-  <div class="mt-6 inline-flex flex-col gap-4 rounded-2xl bg-slate-800 p-4">
-    @for (luz of luces; track luz.estado) {
-      <span
-        class="h-16 w-16 rounded-full border-4 border-slate-700 transition"
-        [attr.aria-label]="luz.etiqueta"
-        [ngStyle]="{
-          'background-color': luz.color,
-          opacity: estadoActual() === luz.estado ? 1 : 0.22
-        }"
-        [ngClass]="{ 'ring-4 ring-white scale-110': estadoActual() === luz.estado }"
-      ></span>
-    }
+  <div class="traffic-workbench">
+    <figure class="traffic-device" aria-label="Semáforo de tres luces">
+      <div class="signal-casing">
+        @for (luz of luces; track luz.estado) {
+          <span
+            class="signal-light"
+            [attr.aria-label]="luz.etiqueta"
+            [ngStyle]="{
+              'background-color': luz.color,
+              opacity: estadoActual() === luz.estado ? 1 : 0.2
+            }"
+            [ngClass]="{ 'signal-light--active': estadoActual() === luz.estado }"
+          ></span>
+        }
+      </div>
+      <span class="signal-post" aria-hidden="true"></span>
+    </figure>
+
+    <div class="traffic-console">
+      <p class="console-label">Señal activa</p>
+      <p class="active-state" [attr.data-state]="estadoActual()" aria-live="polite">
+        {{ luzActiva()?.etiqueta }}
+      </p>
+      <p class="console-note">La secuencia recorre alto, precaución y siga.</p>
+
+      <button type="button" (click)="siguienteEstado()" class="cycle-button">
+        <span>Siguiente señal</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
   </div>
-
-  <p class="mt-4 text-sm text-gray-700" aria-live="polite">
-    Estado actual: <span class="font-semibold">{{ estadoActual() }}</span>
-  </p>
-
-  <button
-    type="button"
-    (click)="siguienteEstado()"
-    class="mt-4 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-  >
-    Cambiar luz
-  </button>
 </section>

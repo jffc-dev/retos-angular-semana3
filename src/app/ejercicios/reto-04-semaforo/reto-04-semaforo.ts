@@ -1,5 +1,5 @@
 import { NgClass, NgStyle } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 
 type EstadoSemaforo = 'rojo' | 'amarillo' | 'verde';
 
@@ -24,6 +24,9 @@ export class Reto04Semaforo {
   ];
 
   estadoActual = signal<EstadoSemaforo>('rojo');
+  luzActiva = computed(() =>
+    this.luces.find((luz) => luz.estado === this.estadoActual()),
+  );
 
   siguienteEstado(): void {
     this.estadoActual.update((actual) => {
