@@ -1,9 +1,3 @@
-.site-shell {
-  width: min(100% - 2rem, 80rem);
-  margin: 0 auto;
-  padding: 1rem 0 2.5rem;
-}
-
 .page-header {
   position: relative;
   padding: clamp(1.5rem, 4vw, 3.5rem);
@@ -170,23 +164,7 @@ app-reto-06-autofocus {
   display: block;
 }
 
-footer {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font: 700 0.62rem var(--font-utility);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 @media (max-width: 720px) {
-  .site-shell {
-    width: min(100% - 1rem, 80rem);
-    padding-top: 0.5rem;
-  }
-
   .page-header::after {
     opacity: 0.55;
   }
