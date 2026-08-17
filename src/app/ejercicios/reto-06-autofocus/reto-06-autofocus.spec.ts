@@ -28,7 +28,7 @@ describe('Reto06Autofocus', () => {
 
     expect(component.mostrarError()).toBe(true);
     expect(input.getAttribute('aria-invalid')).toBe('true');
-    expect(input.classList).toContain('border-red-500');
+    expect(input.classList).toContain('field-input--error');
   });
 
   it('selecciona el texto y recupera el foco al limpiar', () => {

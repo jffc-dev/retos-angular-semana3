@@ -6,6 +6,7 @@ import { Component, computed, effect, ElementRef, signal, viewChild } from '@ang
   standalone: true,
   imports: [NgClass],
   templateUrl: './reto-06-autofocus.html',
+  styleUrl: './reto-06-autofocus.css',
 })
 export class Reto06Autofocus {
   inputRef = viewChild<ElementRef<HTMLInputElement>>('inputRef');
@@ -13,6 +14,10 @@ export class Reto06Autofocus {
 
   esValido = computed(() => this.nombre().trim().length >= 3);
   mostrarError = computed(() => this.nombre().length > 0 && !this.esValido());
+  estadoCampo = computed(() => {
+    if (!this.nombre().length) return 'Listo para escribir';
+    return this.esValido() ? 'Nombre válido' : 'Faltan caracteres';
+  });
 
   constructor() {
     effect(() => this.inputRef()?.nativeElement.focus());
