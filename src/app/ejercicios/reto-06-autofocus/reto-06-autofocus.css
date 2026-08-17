@@ -1,0 +1,237 @@
+.focus-card {
+  min-height: 100%;
+}
+
+.focus-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(8rem, 0.55fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: stretch;
+  margin-top: clamp(2rem, 6vw, 4.5rem);
+}
+
+.field-console {
+  align-self: center;
+}
+
+.field-label-row,
+.field-feedback,
+.field-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.field-label-row {
+  align-items: baseline;
+  margin-bottom: 0.65rem;
+  color: var(--ink);
+  font-family: var(--font-utility);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.field-label-row span {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 500;
+}
+
+.input-shell {
+  position: relative;
+}
+
+.input-prompt {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  color: var(--cobalt);
+  font: 800 1.65rem/1 var(--font-utility);
+  transform: translateY(-53%);
+}
+
+.field-input {
+  width: 100%;
+  padding: 1.15rem 1rem 1.15rem 2.5rem;
+  border: 1px solid #9aabc0;
+  border-radius: 0.35rem;
+  outline: 0;
+  background: white;
+  color: var(--ink);
+  font: 600 1.05rem var(--font-body);
+  box-shadow: inset 0 -3px 0 transparent;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.field-input::placeholder {
+  color: #8290a4;
+  font-weight: 400;
+}
+
+.field-input:focus {
+  border-color: var(--cobalt);
+  box-shadow:
+    inset 0 -3px 0 var(--cobalt),
+    0 0 0 4px rgb(28 76 155 / 12%);
+}
+
+.field-input--error,
+.field-input--error:focus {
+  border-color: var(--signal-red);
+  box-shadow:
+    inset 0 -3px 0 var(--signal-red),
+    0 0 0 4px rgb(225 59 69 / 12%);
+}
+
+.field-input--valid {
+  border-color: var(--signal-green);
+}
+
+.field-feedback {
+  min-height: 2.6rem;
+  padding: 0.65rem 0;
+  color: var(--muted);
+  font: 500 0.68rem/1.4 var(--font-utility);
+}
+
+.field-feedback p {
+  margin: 0;
+}
+
+.field-feedback span {
+  white-space: nowrap;
+}
+
+.field-feedback span::before {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--signal-amber);
+  content: '';
+}
+
+.field-feedback .status-valid::before {
+  background: var(--signal-green);
+}
+
+.field-actions {
+  justify-content: flex-start;
+  margin-top: 1rem;
+}
+
+.field-actions button {
+  padding: 0.8rem 1rem;
+  border-radius: 0.35rem;
+  font: 700 0.75rem var(--font-utility);
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.field-actions button:hover {
+  transform: translateY(-2px);
+}
+
+.field-actions button:focus-visible {
+  outline: 3px solid var(--signal-amber);
+  outline-offset: 3px;
+}
+
+.select-button {
+  border: 1px solid var(--cobalt);
+  background: transparent;
+  color: var(--cobalt);
+}
+
+.select-button:hover {
+  background: #e7eef9;
+}
+
+.clear-button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: white;
+}
+
+.clear-button:hover {
+  background: #273a52;
+}
+
+.focus-guide {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 14rem;
+  padding: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: #edf3f8;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+
+.focus-target {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid var(--cobalt);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.75rem #edf3f8,
+    0 0 0 calc(0.75rem + 1px) var(--cobalt);
+}
+
+.focus-target::before,
+.focus-target::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--cobalt);
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+.focus-target::before {
+  width: 9rem;
+  height: 1px;
+}
+
+.focus-target::after {
+  width: 1px;
+  height: 9rem;
+}
+
+.focus-guide p {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.65rem;
+  left: 0.8rem;
+  margin: 0;
+  color: var(--cobalt);
+  font: 700 0.6rem/1.35 var(--font-utility);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+  .focus-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-guide {
+    min-height: 10rem;
+  }
+
+  .field-actions,
+  .field-feedback {
+    flex-wrap: wrap;
+  }
+}

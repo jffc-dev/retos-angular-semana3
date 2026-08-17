@@ -1,22 +1,46 @@
-<!-- Reto 1: signal() de lista de tareas + computed() (total/pendientes/completadas/% avance) + effect() (document.title) -->
-<!-- <app-reto-01-todo-stats /> -->
+<main class="site-shell">
+  <header class="page-header">
+    <div class="topline">
+      <p>Angular · Semana 03</p>
+      <p>Signals &amp; DOM</p>
+    </div>
 
-<!-- Reto 2: carrito de compras -->
-<!-- <app-reto-02-carrito /> -->
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow">Laboratorio de interacción</p>
+        <h1>Interacciones<br /><span>en ruta.</span></h1>
+      </div>
+      <p class="hero-summary">
+        Dos ejercicios, una sola pista de prueba. Cambia la señal y comprueba cómo el foco responde
+        sin salir del recorrido.
+      </p>
+    </div>
 
+    <ol class="route-index" aria-label="Retos incluidos">
+      <li>
+        <span>Parada 04</span>
+        Semáforo interactivo
+      </li>
+      <li>
+        <span>Parada 06</span>
+        Autofocus y validación
+      </li>
+    </ol>
+  </header>
 
-<!-- <app-reto-03-inputs/> -->
+  <section class="challenge-route" aria-label="Recorrido de ejercicios">
+    <div class="route-stop">
+      <span class="route-marker" aria-hidden="true">04</span>
+      <app-reto-04-semaforo />
+    </div>
+    <div class="route-stop">
+      <span class="route-marker" aria-hidden="true">06</span>
+      <app-reto-06-autofocus />
+    </div>
+  </section>
 
-<!-- Reto 4: semáforo interactivo con signal() + ngStyle + ngClass -->
-<!-- <app-reto-04-semaforo /> -->
-
-<!-- Reto 5: medidor de fuerza de contraseña con computed() + ngStyle + ngClass -->
-<!-- <app-reto-05-password-strength /> -->
-
-<!-- Reto 6: autofocus + validación con viewChild() + effect() -->
-<!-- <app-reto-06-autofocus /> -->
-
-<!-- Reto 7: reproductor de audio/video con viewChild() -->
-<!-- <app-reto-07-media-player /> -->
-
-<app-reto-08/>
+  <footer>
+    <p>Retos 04 + 06</p>
+    <p>Angular 22</p>
+  </footer>
+</main>

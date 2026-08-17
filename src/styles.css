@@ -1,3 +1,150 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+:root {
+  --canvas: #f4f7fa;
+  --ink: #132238;
+  --muted: #5f7186;
+  --line: #c9d5e0;
+  --cobalt: #1c4c9b;
+  --cobalt-dark: #153a76;
+  --signal-red: #e13b45;
+  --signal-amber: #f6c453;
+  --signal-green: #168b72;
+  --font-display: Bahnschrift, 'Arial Narrow', Arial, sans-serif;
+  --font-body: Aptos, 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --font-utility: 'Cascadia Mono', Consolas, monospace;
+  color-scheme: light;
+  font-family: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--canvas);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--canvas);
+  background-image: radial-gradient(#b9c7d5 0.75px, transparent 0.75px);
+  background-size: 1.25rem 1.25rem;
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: var(--signal-amber);
+  color: var(--ink);
+}
+
+.site-shell {
+  width: min(100% - 2rem, 80rem);
+  margin: 0 auto;
+  padding: 1rem 0 2.5rem;
+}
+
+.site-shell > footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 700 0.62rem var(--font-utility);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.challenge-heading {
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.challenge-id {
+  color: var(--cobalt);
+  border-right: 1px solid var(--line);
+  font-family: var(--font-utility);
+}
+
+.challenge-id span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.challenge-id small {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+}
+
+.challenge-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--cobalt);
+  font-family: var(--font-utility);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.challenge-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.challenge-heading > div > p:last-child {
+  max-width: 34rem;
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 720px) {
+  .site-shell {
+    width: min(100% - 1rem, 80rem);
+    padding-top: 0.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .challenge-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-id {
+    display: flex;
+    gap: 0.75rem;
+    align-items: end;
+    border-right: 0;
+  }
+
+  .challenge-id small {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
