@@ -20,7 +20,7 @@ export class Reto06Autofocus {
   });
 
   constructor() {
-    effect(() => this.inputRef()?.nativeElement.focus());
+    effect(() => this.inputRef()?.nativeElement.focus({ preventScroll: true }));
   }
 
   actualizarNombre(event: Event): void {
@@ -33,6 +33,6 @@ export class Reto06Autofocus {
 
   limpiar(): void {
     this.nombre.set('');
-    this.inputRef()?.nativeElement.focus();
+    this.inputRef()?.nativeElement.focus({ preventScroll: true });
   }
 }
