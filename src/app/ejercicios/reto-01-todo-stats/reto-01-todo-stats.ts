@@ -9,63 +9,52 @@ import { TareaItemComponent } from './tarea-item/tarea-item';
   templateUrl: './reto-01-todo-stats.html',
 })
 export class Reto01TodoStats {
-  // TODO: convierte tareas en signal<ITarea[]>([...]) (ver
-  // ../../interfaces/tarea.interface.ts), agrega los computed() total(),
-  // completadas(), pendientes() y porcentajeAvance() que lo recorran, y un
-  // effect() en el constructor que sincronice document.title con
-  // pendientes().
+  readonly tareas = signal<ITarea[]>([
+    { id: 1, texto: 'Repasar signal()', completada: true },
+    { id: 2, texto: 'Practicar computed()', completada: false },
+    { id: 3, texto: 'Dominar effect()', completada: false },
+    { id: 4, texto: 'Crear un proyecto nuevo', completada: false },
+  ]);
 
-  constructor(){
+  constructor() {
     effect(() => {
-      document.title = `Tienes ${this.pendientes()} tareas pendientes`
-    })
+      document.title = `Tienes ${this.pendientes()} tareas pendientes`;
+    });
   }
 
-  tareasSignal = signal<ITarea[]>([
-    { id: 1, texto: 'Aprender signal()', completada: true },
-    { id: 2, texto: 'Aprender computed()', completada: false },
-    { id: 3, texto: 'Aprender effect()', completada: false },
-  ])
+  readonly total = computed(() => this.tareas().length);
 
-  total = computed<number>(() => {
-    return this.tareasSignal().length;
-  })
+  readonly completadas = computed(
+    () => this.tareas().filter((tarea) => tarea.completada).length,
+  );
 
-  completadas = computed<number>(() => {
-    const listaFiltrada = this.tareasSignal().filter((tarea) => tarea.completada === true)
-    return listaFiltrada.length;
-  })
+  readonly pendientes = computed(
+    () => this.tareas().filter((tarea) => !tarea.completada).length,
+  );
 
-  pendientes = computed<number>(() => {
-    const listaFiltrada = this.tareasSignal().filter((tarea) => tarea.completada === false)
-    return listaFiltrada.length;
-  })
-
-  porcentajeAvance = computed<number>(() => {
-    return this.total() === 0 ? 0 : Math.round((this.completadas() / this.total()) * 100);
-  })
+  readonly porcentajeAvance = computed(() => {
+    if (this.total() === 0) return 0;
+    return Math.round((this.completadas() / this.total()) * 100);
+  });
 
   agregarTarea(input: HTMLInputElement): void {
     const texto = input.value.trim();
     if (!texto) return;
 
-    this.tareasSignal.update((listaActual)=>{
-      return [...listaActual, { id: Date.now(), texto, completada: false }];
-    })
+    const nuevaTarea: ITarea = { id: Date.now(), texto, completada: false };
+    this.tareas.update((previas) => [...previas, nuevaTarea]);
     input.value = '';
   }
 
   alternarCompletada(id: number): void {
-    this.tareasSignal.update((listaActual) => {
-      return listaActual.map((tarea) =>
+    this.tareas.update((previas) =>
+      previas.map((tarea) =>
         tarea.id === id ? { ...tarea, completada: !tarea.completada } : tarea,
-      );
-    })
+      ),
+    );
   }
 
   eliminarTarea(id: number): void {
-    this.tareasSignal.update((listaActual)=>{
-      return listaActual.filter((tarea) => tarea.id !== id)
-    })
+    this.tareas.update((previas) => previas.filter((tarea) => tarea.id !== id));
   }
 }

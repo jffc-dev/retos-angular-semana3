@@ -8,12 +8,12 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './reto-03-inputs.html',
 })
 export class Reto03Inputs {
+  readonly inputModel = model('');
 
-  inputModel = model('')
+  readonly inputSignal = signal('');
 
-  inputSignal = signal('')
-
-  actualizarInputSignal(event: Event){
-    this.inputSignal.set((event.target as HTMLInputElement).value)
+  actualizarInputSignal(event: Event): void {
+    const valor = (event.target as HTMLInputElement).value;
+    this.inputSignal.set(valor);
   }
 }

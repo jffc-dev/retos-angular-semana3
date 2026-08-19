@@ -1,17 +1,17 @@
-import { Component, DestroyRef, inject, ViewEncapsulation } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-bloque-if',
   imports: [],
   templateUrl: './bloque-if.html',
-  styleUrl: './bloque-if.css'
+  styleUrl: './bloque-if.css',
 })
 export class BloqueIf {
-  ngOnInit(){
-    console.log('se lanza el on init')
+  ngOnInit(): void {
+    console.log('Bloque IF: se lanza el on init');
   }
 
-  ngOnDestroy(){
-    console.log('se lanza el on destroy')
+  ngOnDestroy(): void {
+    console.log('Bloque IF: se lanza el on destroy');
   }
 }

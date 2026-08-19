@@ -1,32 +1,35 @@
-import { Component, computed, signal } from '@angular/core';
+import { NgClass } from '@angular/common';
+import { Component, computed, signal, ElementRef, viewChild, effect } from '@angular/core';
 
 @Component({
   selector: 'app-reto-06-autofocus',
   standalone: true,
-  imports: [],
+  imports: [NgClass],
   templateUrl: './reto-06-autofocus.html',
 })
 export class Reto06Autofocus {
-  // TODO: agrega inputRef = viewChild<ElementRef<HTMLInputElement>>('inputRef')
-  // y, en el constructor, un effect() que llame a
-  // inputRef()?.nativeElement.focus() para enfocar el input al montar.
-  // Importa NgClass y úsalo en el input para poner el borde en rojo cuando
-  // mostrarError() sea true. Implementa seleccionarTodo() llamando
-  // inputRef()?.nativeElement.select(), y en limpiar() además de resetear
-  // el signal, vuelve a enfocar el input con inputRef()?.nativeElement.focus().
+  readonly inputRef = viewChild<ElementRef<HTMLInputElement>>('inputRef');
 
-  nombre = signal('');
+  readonly nombre = signal('');
 
-  esValido = computed(() => this.nombre().trim().length >= 3);
-  mostrarError = computed(() => this.nombre().length > 0 && !this.esValido());
+  readonly esValido = computed(() => this.nombre().trim().length >= 4);
+  readonly mostrarError = computed(() => this.nombre().length > 0 && !this.esValido());
 
-  actualizarNombre(event: Event): void {
-    this.nombre.set((event.target as HTMLInputElement).value);
+  constructor() {
+    effect(() => this.inputRef()?.nativeElement.focus());
   }
 
-  seleccionarTodo(): void {}
+  actualizarNombre(event: Event): void {
+    const valor = (event.target as HTMLInputElement).value;
+    this.nombre.set(valor);
+  }
+
+  seleccionarTodo(): void {
+    this.inputRef()?.nativeElement.select();
+  }
 
   limpiar(): void {
     this.nombre.set('');
+    this.inputRef()?.nativeElement.focus();
   }
 }
