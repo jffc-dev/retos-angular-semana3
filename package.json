@@ -9,7 +9,6 @@
     "test": "ng test"
   },
   "private": true,
-  "packageManager": "pnpm@11.16.0",
   "dependencies": {
     "paquete-inocente": "file:local-packages/paquete-inocente",
     "@angular/common": "^22.0.0",

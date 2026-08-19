@@ -1,8 +1,11 @@
-<p class="tarjeta">reto-08 works!</p>
+<p class="tarjeta">Reto 8 · Condicionales con bloques IF y ELSE</p>
 
-<input [(ngModel)]="toggle" type="checkbox"/>Valor
+<label class="flex items-center gap-2">
+  <input [(ngModel)]="mostrarBloquePrincipal" type="checkbox"/>
+  <span>Mostrar bloque principal</span>
+</label>
 
-@if(toggle()){
+@if(mostrarBloquePrincipal()){
   <app-bloque-if/>
 }@else{
   <app-bloque-else/>

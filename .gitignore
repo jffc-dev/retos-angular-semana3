@@ -10,6 +10,9 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+bun.lock
+bun.lockb
+package-lock.json
 
 # IDEs and editors
 .idea/

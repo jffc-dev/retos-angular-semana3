@@ -11,58 +11,63 @@ type NivelFuerza = 'vacio' | 'debil' | 'media' | 'fuerte';
   styleUrl: './reto-05-password-strength.css'
 })
 export class Reto05PasswordStrength {
-  // TODO: importa NgStyle y NgClass de '@angular/common' y agrégalos a
-  // "imports". Agrega los computed() porcentaje() (vacio:0, debil:33,
-  // media:66, fuerte:100) y color() (un color hex por nivel), y en el
-  // template usa [ngStyle] para el ancho/color de la barra y [ngClass]
-  // para el color del texto de la etiqueta según nivel().
+  readonly password = signal('');
 
-  password = signal('');
-
-  puntaje = computed<number>(() => {
+  readonly puntaje = computed<number>(() => {
     const valor = this.password();
     if (!valor) return 0;
 
-    let puntos = 0;
-    if (valor.length >= 8) puntos++;
-    if (/[a-z]/.test(valor) && /[A-Z]/.test(valor)) puntos++;
-    if (/[0-9]/.test(valor)) puntos++;
-    if (/[^A-Za-z0-9]/.test(valor)) puntos++;
+    const criterios = [
+      valor.length >= 8,
+      /[a-z]/.test(valor) && /[A-Z]/.test(valor),
+      /[0-9]/.test(valor),
+      /[^A-Za-z0-9]/.test(valor),
+    ];
 
-    return puntos;
+    return criterios.filter(Boolean).length;
   });
 
-  nivel = computed<NivelFuerza>(() => {
+  readonly nivel = computed<NivelFuerza>(() => {
     if (!this.password()) return 'vacio';
     if (this.puntaje() <= 1) return 'debil';
     if (this.puntaje() <= 2) return 'media';
     return 'fuerte';
   });
 
+  readonly porcentaje = computed<number>(() => {
+    const valores: Record<NivelFuerza, number> = {
+      vacio: 0,
+      debil: 33,
+      media: 66,
+      fuerte: 100,
+    };
+    return valores[this.nivel()];
+  });
+
+  readonly color = computed<string>(() => {
+    const colores: Record<NivelFuerza, string> = {
+      vacio: '#9ca3af',
+      debil: '#dc2626',
+      media: '#d97706',
+      fuerte: '#059669',
+    };
+    return colores[this.nivel()];
+  });
+
+  readonly estilosBarra = computed<object>(() => ({
+    width: `${this.porcentaje()}%`,
+    'background-color': this.color(),
+  }));
+
+  readonly clasesTexto = computed<object>(() => ({
+    'text-gray-400': this.nivel() === 'vacio',
+    'text-red-600': this.nivel() === 'debil',
+    'text-amber-600': this.nivel() === 'media',
+    'text-emerald-600': this.nivel() === 'fuerte',
+  }));
+
   actualizarPassword(event: Event): void {
-    this.password.set((event.target as HTMLInputElement).value);
+    const valor = (event.target as HTMLInputElement).value;
+    this.password.set(valor);
   }
-
-  porcentaje = computed<number>(()=>{
-    const valores = { vacio:0, debil:33, media:66, fuerte:100 }
-    return valores[this.nivel()]
-  })
-
-  color = computed<string>(() => {
-    const valores = { vacio:'white', debil:'red', media:'#B2B83E', fuerte:'green' }
-    return valores[this.nivel()]
-  })
-
-  colorTexto = computed<object>(()=>{
-    return {
-      'text-gray-400': this.nivel() === 'vacio',
-      'texto-password-debil': this.nivel() === 'debil',
-      'text-yellow-500': this.nivel() === 'media',
-      'text-green-500': this.nivel() === 'fuerte'
-    }
-  })
-
-  estilosBarra = computed<object>(()=> {
-    return {width: this.porcentaje() + '%', 'background-color': this.color()}
-  })
 }

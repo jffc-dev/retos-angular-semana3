@@ -1,8 +1,8 @@
 <div class="min-h-screen bg-slate-100 flex flex-col lg:flex-row">
   <main class="flex-1 p-6 lg:p-10">
     <header class="mb-8">
-      <h1 class="text-3xl font-bold text-slate-800">🛍️ Tienda Demo</h1>
-      <p class="text-slate-500 mt-1">Ejercicio 0: output() y model() en un caso real</p>
+      <h1 class="text-3xl font-bold text-slate-800">🛍️ Mi Tienda Tech</h1>
+      <p class="text-slate-500 mt-1">Reto 2: output() y model() en el carrito de compras</p>
     </header>
 
     <div class="mb-6">
@@ -23,7 +23,7 @@
           [precio]="producto.precio"
           [imagen]="producto.imagen"
           [stock]="producto.stock"
-          (addToCart)="manejarAgregarAlCarrito($event)"
+          (addToCart)="agregarAlCarrito($event)"
         />
       }
 
@@ -33,17 +33,17 @@
   <aside class="w-full lg:w-80 bg-slate-900 text-slate-100 p-6 lg:min-h-screen">
     <div class="flex items-center gap-3 mb-6">
       <span class="text-3xl">🛒</span>
-      <h2 class="text-xl font-semibold">Tu Carrito</h2>
+      <h2 class="text-xl font-semibold">Carrito de compras</h2>
 
       <span
         class="ml-auto inline-flex items-center justify-center min-w-7 h-7 px-2 rounded-full bg-emerald-500 text-slate-900 font-bold text-sm transition-transform duration-300 scale-100"
       >
-        0
+        {{cantidadDeItems()}}
       </span>
     </div>
 
     <div class="space-y-3 mb-6">
-      @for( productoCarrito of elementosCarrito(); track $index ){
+      @for( productoCarrito of carrito(); track $index ){
         <div class="flex items-center gap-3 bg-slate-800 rounded-xl p-3">
           <img
             [src]="productoCarrito.imagen"
@@ -66,13 +66,13 @@
 
     <div class="space-y-3">
       <div class="flex justify-between text-sm text-slate-300">
-        <span>Total de items</span>
+        <span>Artículos</span>
         <span class="font-medium text-white">{{ cantidadDeItems() }}</span>
       </div>
 
       <div class="flex justify-between text-sm text-slate-300">
         <span>Total a pagar</span>
-        <span class="font-semibold text-emerald-400">{{ precioTotal() }}</span>
+        <span class="font-semibold text-emerald-400">S/ {{ precioTotal() }}</span>
       </div>
     </div>
   </aside>

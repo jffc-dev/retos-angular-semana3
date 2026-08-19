@@ -2,12 +2,21 @@ Este archivo lo creó local-packages/paquete-inocente/postinstall.js.
 Simula el postinstall de una dependencia de terceros dentro de node_modules.
 
 {
+<<<<<<< HEAD
   "timestamp": "2026-08-08T01:16:17.790Z",
   "usuario": "PC",
   "hostname": "PC-JAVIER",
   "sistemaOperativo": "win32 10.0.26200",
   "nodeVersion": "v24.18.0",
   "ejecutadoDesde": "G:\\CodiGO\\retos-angular-semana3\\local-packages\\paquete-inocente"
+=======
+  "timestamp": "2026-08-19T03:42:53.709Z",
+  "usuario": "diego",
+  "hostname": "DIEGO",
+  "sistemaOperativo": "win32 10.0.26200",
+  "nodeVersion": "v26.0.0",
+  "ejecutadoDesde": "D:\\Angular Practice\\Curso Angular Tecsup\\Semana 3\\retos-angular-semana3\\local-packages\\paquete-inocente"
+>>>>>>> e86ad6c (init)
 }
 
 Bórralo junto con local-packages/ después de la demo.
